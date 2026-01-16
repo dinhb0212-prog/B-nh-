@@ -1,0 +1,138 @@
+local P=game:GetService("Players")local R=game:GetService("RunService")local p=P.LocalPlayer
+local c=p.Character or p.CharacterAdded:Wait()local h=c:WaitForChild("Humanoid")
+local r=c:WaitForChild("HumanoidRootPart")local g,a,e,cs,at,nc=true,false,true,false,false,false
+local sv,s,os=16,nil,h.WalkSpeed local ncC=nil local tpR=false
+local function cS()if s then s:Destroy()end s=Instance.new("Part")s.Shape=Enum.PartType.Ball
+s.Size=Vector3.new(12,12,12)s.Material=Enum.Material.ForceField s.Transparency=.7
+s.CanCollide=false s.Anchored=false s.CFrame=r.CFrame s.Parent=workspace
+local w=Instance.new("WeldConstraint")w.Part0=s w.Part1=r w.Parent=s end
+local function mG()if not c then return end h.MaxHealth=math.huge h.Health=math.huge
+for _,pt in pairs(c:GetDescendants())do if pt:IsA("BasePart")then pt.CanCollide=false end end end
+local function eNC()if ncC then ncC:Disconnect()end
+ncC=R.Stepped:Connect(function()if nc and c then
+for _,pt in pairs(c:GetDescendants())do if pt:IsA("BasePart")then pt.CanCollide=false end end end end)end
+local function dNC()if ncC then ncC:Disconnect()ncC=nil end
+if c then for _,pt in pairs(c:GetDescendants())do
+if pt:IsA("BasePart")and pt.Name~="HumanoidRootPart"then pt.CanCollide=true end end end end
+local function fSA()for _,o in pairs(workspace:GetDescendants())do
+if o:IsA("Model")or o:IsA("Part")or o:IsA("Folder")then local n=o.Name:lower()
+if n:find("secret")or n:find("hidden")or n:find("safe")then local ps=nil
+if o:IsA("Part")then ps=o.Position elseif o.PrimaryPart then ps=o.PrimaryPart.Position
+elseif o:FindFirstChildWhichIsA("BasePart")then ps=o:FindFirstChildWhichIsA("BasePart").Position end
+if ps then return ps+Vector3.new(0,5,0)end end end end return nil end
+local function fAD()local ds={}for _,o in pairs(workspace:GetDescendants())do
+if o:IsA("Model")or o:IsA("Part")then local n=o.Name:lower()
+if n:find("dish")or n:find("disc")or n:find("plate")or n:find("platform")or(o:IsA("Part")and o.Shape==Enum.PartType.Cylinder)then
+local ps=nil if o:IsA("Part")then ps=o.Position elseif o.PrimaryPart then ps=o.PrimaryPart.Position
+elseif o:FindFirstChildWhichIsA("BasePart")then ps=o:FindFirstChildWhichIsA("BasePart").Position end
+if ps then table.insert(ds,{pos=ps,y=ps.Y,obj=o})end end end end
+table.sort(ds,function(a,b)return a.y<b.y end)return ds end
+local function fEM()local eY=-math.huge local eP=nil
+for _,o in pairs(workspace:GetDescendants())do if o:IsA("Model")or o:IsA("Part")or o:IsA("Folder")then
+local n=o.Name:lower()if n:find("end")or n:find("finish")or n:find("goal")or n:find("beast")or n:find("celestial")then
+local ps=nil if o:IsA("Part")then ps=o.Position elseif o.PrimaryPart then ps=o.PrimaryPart.Position
+elseif o:FindFirstChildWhichIsA("BasePart")then ps=o:FindFirstChildWhichIsA("BasePart").Position end
+if ps and ps.Y>eY then eY=ps.Y eP=ps+Vector3.new(0,10,0)end end end end
+if not eP then for _,pt in pairs(workspace:GetDescendants())do if pt:IsA("BasePart")and pt.CanCollide then
+local n=pt.Name:lower()if not(n:find("kill")or n:find("lava")or n:find("wave")or n:find("tsunami")or n:find("water"))then
+if pt.Position.Y>eY and pt.Size.Y>1 then eY=pt.Position.Y eP=pt.Position+Vector3.new(0,10,0)end end end end end
+return eP or Vector3.new(0,1000,0)end
+local function fWS()for _,o in pairs(workspace:GetDescendants())do
+if o:IsA("BasePart")or o:IsA("Model")then local n=o.Name:lower()
+if n:find("tsunami")or n:find("wave")or n:find("water spawn")or n:find("spawner")then
+local ps=o:IsA("BasePart")and o.Position or(o.PrimaryPart and o.PrimaryPart.Position)
+if ps then return ps+Vector3.new(0,20,0)end end end end return nil end
+local function fSB()local b={}for _,o in pairs(workspace:GetDescendants())do
+if o:IsA("Model")or o:IsA("Part")then local n=o.Name
+if n:find("Brainrot")or n:find("brainrot")or n:find("Secret")or n:find("Coin")or n:find("Star")then
+local ps=nil if o:IsA("Part")then ps=o.Position elseif o.PrimaryPart then ps=o.PrimaryPart.Position
+elseif o:FindFirstChildWhichIsA("BasePart")then ps=o:FindFirstChildWhichIsA("BasePart").Position end
+if ps and ps.Y<0 then local v=o:FindFirstChild("Value")or o:FindFirstChildOfClass("IntValue")or o:FindFirstChildOfClass("NumberValue")
+local val=v and v.Value or"?"table.insert(b,{name=n,value=val,pos=ps,obj=o})end end end end return b end
+local function cB(br)r.CFrame=CFrame.new(br.pos)wait(.2)if br.obj:IsA("Part")then
+firetouchinterest(r,br.obj,0)wait(.1)firetouchinterest(r,br.obj,1)elseif br.obj:IsA("Model")then
+for _,pt in pairs(br.obj:GetDescendants())do if pt:IsA("BasePart")then firetouchinterest(r,pt,0)
+wait(.05)firetouchinterest(r,pt,1)end end end wait(.3)end
+local function tpTD()if not at or tpR then return end tpR=true
+spawn(function()local ds=fAD()if#ds==0 then tpR=false return end
+for i,d in ipairs(ds)do if not at then break end
+r.CFrame=CFrame.new(d.pos+Vector3.new(0,50,0))wait(.3)
+r.CFrame=CFrame.new(d.pos+Vector3.new(0,10,0))wait(.5)end
+local endP=fEM()r.CFrame=CFrame.new(endP)tpR=false end)end
+local function cT()if not e then return end for _,o in pairs(workspace:GetDescendants())do
+if o:IsA("BasePart")or o:IsA("Model")then local n=o.Name:lower()
+if n:find("tsunami")or n:find("wave")or n:find("water")or n:find("flood")or n:find("kill")then
+local oP=o:IsA("BasePart")and o.Position or(o.PrimaryPart and o.PrimaryPart.Position)
+if oP then local d=(oP-r.Position).Magnitude if d<50 then local wS=fWS()
+if wS then r.CFrame=CFrame.new(wS)else local sP=fSA()if sP then r.CFrame=CFrame.new(sP)else r.CFrame=CFrame.new(fEM())end end
+wait(1)return true end end end end end return false end
+local function aCA()local bs=fSB()for i,br in ipairs(bs)do if not a then break end cB(br)if cT()then wait(2)end end end
+local function sG()c=p.Character or p.CharacterAdded:Wait()h=c:WaitForChild("Humanoid")
+r=c:WaitForChild("HumanoidRootPart")os=h.WalkSpeed mG()
+h.HealthChanged:Connect(function()if g then h.Health=math.huge end end)
+h.Died:Connect(function()if g then wait(.1)h:ChangeState(Enum.HumanoidStateType.GettingUp)h.Health=math.huge end end)cS()end
+p.CharacterAdded:Connect(function()wait(.5)sG()end)sG()
+R.Heartbeat:Connect(function()if g and h and c then if h.Health~=math.huge then h.Health=math.huge end
+if h:GetState()==Enum.HumanoidStateType.Dead then h:ChangeState(Enum.HumanoidStateType.GettingUp)end end
+if s and r then s.CFrame=r.CFrame end if cs and h then h.WalkSpeed=sv end cT()end)
+workspace.DescendantAdded:Connect(function(d)if d:IsA("BasePart")then local n=d.Name:lower()
+if n:find("kill")or n:find("lava")or n:find("tsunami")or n:find("wave")then d.CanTouch=false end end end)
+local pG=p:WaitForChild("PlayerGui")if pG:FindFirstChild("PhongSigmaGui")then pG.PhongSigmaGui:Destroy()end
+local ui=Instance.new("ScreenGui")ui.Name="PhongSigmaGui"ui.ResetOnSpawn=false ui.Parent=pG
+local f=Instance.new("Frame")f.Size=UDim2.new(0,220,0,450)f.Position=UDim2.new(0,10,.5,-225)
+f.BackgroundColor3=Color3.fromRGB(25,25,25)f.BorderSizePixel=0 f.Parent=ui f.Active=true f.Draggable=true
+Instance.new("UICorner",f).CornerRadius=UDim.new(0,10)local st=Instance.new("UIStroke",f)
+st.Color=Color3.fromRGB(138,43,226)st.Thickness=3
+local t=Instance.new("TextLabel",f)t.Size=UDim2.new(1,0,0,40)t.BackgroundColor3=Color3.fromRGB(138,43,226)
+t.Text="⚡ PHONGSIGMA ⚡"t.TextColor3=Color3.fromRGB(255,255,255)t.Font=Enum.Font.GothamBold
+t.TextSize=16 t.BorderSizePixel=0 Instance.new("UICorner",t).CornerRadius=UDim.new(0,10)
+local tgBtn=Instance.new("TextButton",ui)tgBtn.Size=UDim2.new(0,50,0,50)tgBtn.Position=UDim2.new(1,-60,0,10)
+tgBtn.BackgroundColor3=Color3.fromRGB(138,43,226)tgBtn.Text="⚡"tgBtn.TextColor3=Color3.fromRGB(255,255,255)
+tgBtn.Font=Enum.Font.GothamBold tgBtn.TextSize=24 tgBtn.BorderSizePixel=0
+Instance.new("UICorner",tgBtn).CornerRadius=UDim.new(0,10)local tgS=Instance.new("UIStroke",tgBtn)
+tgS.Color=Color3.fromRGB(255,255,255)tgS.Thickness=2
+local function cBtn(tx,y,cl)local b=Instance.new("TextButton",f)b.Size=UDim2.new(.9,0,0,32)
+b.Position=UDim2.new(.05,0,0,y)b.BackgroundColor3=cl b.Text=tx b.TextColor3=Color3.fromRGB(255,255,255)
+b.Font=Enum.Font.GothamBold b.TextSize=12 b.BorderSizePixel=0
+Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)return b end
+local gB=cBtn("GOD MODE: ON",50,Color3.fromRGB(0,200,0))
+local eB=cBtn("TP TO WAVE SPAWN: ON",88,Color3.fromRGB(0,200,0))
+local tB=cBtn("AUTO TP DISHES: OFF",126,Color3.fromRGB(200,0,0))
+local nB=cBtn("NOCLIP: OFF",164,Color3.fromRGB(200,0,0))
+local aB=cBtn("AUTO COLLECT: OFF",202,Color3.fromRGB(200,0,0))
+local sB=cBtn("CUSTOM SPEED: OFF",240,Color3.fromRGB(200,0,0))
+local sI=Instance.new("TextBox",f)sI.Size=UDim2.new(.9,0,0,32)sI.Position=UDim2.new(.05,0,0,278)
+sI.BackgroundColor3=Color3.fromRGB(40,40,40)sI.PlaceholderText="Enter speed (16-500)"sI.Text="16"
+sI.TextColor3=Color3.fromRGB(255,255,255)sI.Font=Enum.Font.GothamBold sI.TextSize=12 sI.BorderSizePixel=0
+Instance.new("UICorner",sI).CornerRadius=UDim.new(0,8)
+local sF=Instance.new("ScrollingFrame",f)sF.Size=UDim2.new(.9,0,0,120)sF.Position=UDim2.new(.05,0,0,316)
+sF.BackgroundColor3=Color3.fromRGB(40,40,40)sF.BorderSizePixel=0 sF.ScrollBarThickness=5
+Instance.new("UICorner",sF).CornerRadius=UDim.new(0,8)Instance.new("UIListLayout",sF).Padding=UDim.new(0,3)
+local function uBL()for _,ch in pairs(sF:GetChildren())do if ch:IsA("TextButton")then ch:Destroy()end end
+local bs=fSB()for i,br in ipairs(bs)do local bt=Instance.new("TextButton")bt.Size=UDim2.new(1,0,0,28)
+bt.BackgroundColor3=Color3.fromRGB(60,60,60)bt.Text=br.name.." ($"..br.value..")"
+bt.TextColor3=Color3.fromRGB(255,215,0)bt.Font=Enum.Font.GothamBold bt.TextSize=10 bt.BorderSizePixel=0
+bt.Parent=sF Instance.new("UICorner",bt).CornerRadius=UDim.new(0,6)
+bt.MouseButton1Click:Connect(function()cB(br)bt.BackgroundColor3=Color3.fromRGB(0,180,0)bt.Text="✓ "..br.name end)end
+if#bs==0 then local nI=Instance.new("TextLabel")nI.Size=UDim2.new(1,0,0,28)nI.BackgroundTransparency=1
+nI.Text="No sea brainrots found"nI.TextColor3=Color3.fromRGB(255,255,255)nI.Font=Enum.Font.GothamBold
+nI.TextSize=11 nI.Parent=sF end end uBL()
+tgBtn.MouseButton1Click:Connect(function()f.Visible=not f.Visible end)
+gB.MouseButton1Click:Connect(function()g=not g gB.Text=g and"GOD MODE: ON"or"GOD MODE: OFF"
+gB.BackgroundColor3=g and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)
+if g then mG()else h.MaxHealth=100 h.Health=100 end end)
+eB.MouseButton1Click:Connect(function()e=not e eB.Text=e and"TP TO WAVE SPAWN: ON"or"TP TO WAVE SPAWN: OFF"
+eB.BackgroundColor3=e and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)end)
+tB.MouseButton1Click:Connect(function()at=not at tB.Text=at and"AUTO TP DISHES: ON"or"AUTO TP DISHES: OFF"
+tB.BackgroundColor3=at and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)
+if at then tpTD()end end)
+nB.MouseButton1Click:Connect(function()nc=not nc nB.Text=nc and"NOCLIP: ON"or"NOCLIP: OFF"
+nB.BackgroundColor3=nc and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)
+if nc then eNC()else dNC()end end)
+aB.MouseButton1Click:Connect(function()a=not a aB.Text=a and"AUTO COLLECT: ON"or"AUTO COLLECT: OFF"
+aB.BackgroundColor3=a and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)
+if a then spawn(function()while a do aCA()wait(2)uBL()end end)end end)
+sB.MouseButton1Click:Connect(function()cs=not cs sB.Text=cs and"CUSTOM SPEED: ON"or"CUSTOM SPEED: OFF"
+sB.BackgroundColor3=cs and Color3.fromRGB(0,200,0)or Color3.fromRGB(200,0,0)if not cs then h.WalkSpeed=os end end)
+sI.FocusLost:Connect(function()local iS=tonumber(sI.Text)
+if iS and iS>=16 and iS<=500 then sv=iS sI.Text=tostring(iS)else sI.Text=tostring(sv)end end)
